@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+NEXT NEWS - Native iOS App
 
-# Run and deploy your AI Studio app
+NEXT NEWS is an iPhone-only news application built with Swift 6 and SwiftUI.
 
-This contains everything you need to run your app locally.
+Features
 
-View your app in AI Studio: https://ai.studio/apps/39d3866d-b0d2-4704-a383-c28d93613b41
+* Rashid AI assistant
+* Verified Uganda and world news
+* English and Luganda language support
+* News search and bookmarks
+* Newsroom dashboard
+* Social publishing studio
+* TikTok and Facebook publishing with owner approval
+* Privacy controls and reminders
 
-## Run Locally
+Technology
 
-**Prerequisites:**  Node.js
+* Native Apple iOS
+* Swift 6
+* SwiftUI
+* Firebase backend integration
 
+Privacy and Security
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+* Private voice commands can create drafts only.
+* Public publishing requires explicit owner approval.
+* The app respects iOS permissions and privacy controls.
+* Private commands never publish posts automatically.
+
+Build
+
+Build with Xcode on macOS or GitHub Actions using a macOS runner.
+
+This repository contains the native NEXT NEWS iOS project.
+
+Android, Kotlin, Java, and Gradle are not part of this project.
