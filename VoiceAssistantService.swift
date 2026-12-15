@@ -2,6 +2,13 @@ import Foundation
 import Speech
 import AVFoundation
 
+private final class SpeechRequestBox: @unchecked Sendable {
+    let request: SFSpeechAudioBufferRecognitionRequest
+    init(_ request: SFSpeechAudioBufferRecognitionRequest) {
+        self.request = request
+    }
+}
+
 @MainActor
 @Observable
 final class VoiceAssistantService {
@@ -9,9 +16,9 @@ final class VoiceAssistantService {
     var liveTranscript = ""
     var microphoneAuthorized = false
     var speechAuthorized = false
-    var statusMessage = "Tap microphone when ready. NEXT NEWS never listens in the background."
+    var statusMessage = "Tap Speak to issue an English or Luganda command. Never listens in the background."
 
-    private var audioEngine = AVAudioEngine()
+    private let audioEngine = AVAudioEngine()
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-UG")) ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
@@ -29,16 +36,22 @@ final class VoiceAssistantService {
         speechAuthorized = (speechStatus == .authorized)
 
         if !micGranted || !speechAuthorized {
-            statusMessage = "Microphone or Speech Recognition permission denied. Enable in iPhone Settings."
+            statusMessage = "Microphone or Speech Recognition permission denied. Update in iPhone Settings."
             return false
         }
+        statusMessage = "Voice permissions ready."
         return true
     }
 
     func startListening() async {
         if !microphoneAuthorized || !speechAuthorized {
-            let ok = await requestPermissions()
-            guard ok else { return }
+            let granted = await requestPermissions()
+            guard granted else { return }
+        }
+
+        guard let recognizer = speechRecognizer, recognizer.isAvailable else {
+            statusMessage = "Apple Speech Recognition is currently unavailable on this device."
+            return
         }
 
         stopListening()
@@ -51,13 +64,14 @@ final class VoiceAssistantService {
 
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
-            self.recognitionRequest = request
+            recognitionRequest = request
 
+            let box = SpeechRequestBox(request)
             let inputNode = audioEngine.inputNode
-            let recordingFormat = inputNode.outputFormat(forBus: 0)
+            let format = inputNode.outputFormat(forBus: 0)
             inputNode.removeTap(onBus: 0)
-            inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { buffer, _ in
-                request.append(buffer)
+            inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+                box.request.append(buffer)
             }
 
             audioEngine.prepare()
@@ -65,24 +79,31 @@ final class VoiceAssistantService {
             isListening = true
             statusMessage = "Listening (English / Luganda)..."
 
-            recognitionTask = speechRecognizer?.recognitionTask(with: request) { [weak self] result, error in
+            recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                let transcript = result?.bestTranscription.formattedString
+                let isFinal = result?.isFinal ?? false
+                let hasError = (error != nil)
                 Task { @MainActor in
                     guard let self else { return }
-                    if let result {
-                        self.liveTranscript = result.bestTranscription.formattedString
+                    if let transcript {
+                        self.liveTranscript = transcript
                     }
-                    if error != nil || (result?.isFinal ?? false) {
+                    if hasError || isFinal {
                         self.stopListening()
                     }
                 }
             }
         } catch {
-            statusMessage = "Could not start voice capture: \(error.localizedDescription)"
+            statusMessage = "Unable to start microphone: \(error.localizedDescription)"
             stopListening()
         }
     }
 
-    func stopListening() {
+    func clearTranscript() {
+        liveTranscript = ""
+    }
+
+    func stopListening(resetStatus: Bool = true) {
         if audioEngine.isRunning {
             audioEngine.stop()
             audioEngine.inputNode.removeTap(onBus: 0)
@@ -92,12 +113,20 @@ final class VoiceAssistantService {
         recognitionTask?.cancel()
         recognitionTask = nil
         isListening = false
+        if resetStatus {
+            statusMessage = "Tap Speak to issue an English or Luganda command. Never listens in the background."
+        }
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     func speak(_ text: String, language: AppLanguage) {
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setActive(true)
+
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: language == .luganda ? "en-GB" : "en-US")
         utterance.rate = 0.49
