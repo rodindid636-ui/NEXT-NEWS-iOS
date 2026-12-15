@@ -1,0 +1,36 @@
+
+workflows:
+  next-news-ios:
+    name: NEXT NEWS - Native iOS Build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          chmod +x generate-project.sh
+          ./generate-project.sh
+          test -d NextNews.xcodeproj
+
+      - name: Resolve Swift packages
+        script: |
+          xcodebuild -resolvePackageDependencies \
+            -project NextNews.xcodeproj \
+            -scheme NextNews
+
+      - name: Build NEXT NEWS for iOS Simulator
+        script: |
+          xcodebuild \
+            -project NextNews.xcodeproj \
+            -scheme NextNews \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+    artifacts:
+      - build/Build/Products/Debug-iphonesimulator/*.app
+      - /tmp/xcodebuild_logs/*.log
+
