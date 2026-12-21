@@ -44,7 +44,8 @@ struct ContentView: View {
 
                         AssistantView()
                             .tabItem {
-                                Text("\(RootTab.assistant.emoji) \(RootTab.assistant.title(for: state.preferences.preferredLanguage))")
+                                Text("\(RootTab.assistant.emoji) \(RootTab.assistant.title(for: state.preferences.preferredLanguage))"
+                                )
                             }
                             .tag(RootTab.assistant)
 
@@ -61,6 +62,7 @@ struct ContentView: View {
                                     systemImage: "video"
                                 )
                             }
+                            .tag(RootTab.video)
 
                         RemindersView()
                             .tabItem {
@@ -70,8 +72,7 @@ struct ContentView: View {
 
                         PrivacySettingsView()
                             .tabItem {
-                                Text("\(RootTab.privacy.emoji) \(RootTab.privacy.title(for: state.preferences.preferredLanguage))"
-                                )
+                                Text("\(RootTab.privacy.emoji) \(RootTab.privacy.title(for: state.preferences.preferredLanguage))")
                             }
                             .tag(RootTab.privacy)
                     }
