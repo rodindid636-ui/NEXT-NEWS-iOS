@@ -1,3 +1,4 @@
+
 import SwiftUI
 
 struct ContentView: View {
@@ -53,6 +54,14 @@ struct ContentView: View {
                             }
                             .tag(RootTab.studio)
 
+                        VideoCreatorView()
+                            .tabItem {
+                                Label(
+                                    isLg ? "Video" : "Video Creator",
+                                    systemImage: "video"
+                                )
+                            }
+
                         RemindersView()
                             .tabItem {
                                 Text("\(RootTab.reminders.emoji) \(RootTab.reminders.title(for: state.preferences.preferredLanguage))")
@@ -61,7 +70,8 @@ struct ContentView: View {
 
                         PrivacySettingsView()
                             .tabItem {
-                                Text("\(RootTab.privacy.emoji) \(RootTab.privacy.title(for: state.preferences.preferredLanguage))")
+                                Text("\(RootTab.privacy.emoji) \(RootTab.privacy.title(for: state.preferences.preferredLanguage))"
+                                )
                             }
                             .tag(RootTab.privacy)
                     }
