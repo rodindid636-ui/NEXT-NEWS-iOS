@@ -25,6 +25,7 @@
 		AA0001000000000000000016 /* RemindersAndPrivacyViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0001000000000000000016 /* RemindersAndPrivacyViews.swift */; };
 		AA0001000000000000000017 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0001000000000000000017 /* Assets.xcassets */; };
 		AA0001000000000000000018 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BB0001000000000000000018 /* PrivacyInfo.xcprivacy */; };
+		AA0001000000000000000019 /* VideoCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0001000000000000000020 /* VideoCreatorView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 		BB0001000000000000000017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB0001000000000000000018 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BB0001000000000000000019 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0001000000000000000020 /* VideoCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VideoCreatorView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +93,7 @@
 				BB0001000000000000000017 /* Assets.xcassets */,
 				BB0001000000000000000018 /* PrivacyInfo.xcprivacy */,
 				BB0001000000000000000019 /* Info.plist */,
+				BB0001000000000000000020 /* VideoCreatorView.swift */,
 			);
 			path = NextNews;
 			sourceTree = "<group>";
@@ -132,15 +135,14 @@
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
+				compatibilityVersion = "Xcode 14.0";
+				developmentRegion = en;
+				hasScannedForEncodings = 0;
+				knownRegions = (
+					en,
+					Base,
+				);
 			};
-			buildConfigurationList = FF0001000000000000000011 /* Build configuration list for PBXProject "NextNews" */;
-			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
-			hasScannedForEncodings = 0;
-			knownRegions = (
-				en,
-				Base,
-			);
 			mainGroup = EE0001000000000000000001;
 			productRefGroup = EE0001000000000000000003 /* Products */;
 			projectDirPath = "";
@@ -184,6 +186,7 @@
 				AA0001000000000000000014 /* AssistantView.swift in Sources */,
 				AA0001000000000000000015 /* SocialStudioView.swift in Sources */,
 				AA0001000000000000000016 /* RemindersAndPrivacyViews.swift in Sources */,
+				AA0001000000000000000019 /* VideoCreatorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,7 +276,7 @@
 
 /* Begin XCConfigurationList section */
 		FF0001000000000000000011 /* Build configuration list for PBXProject "NextNews" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				GG0001000000000000000001 /* Debug */,
 				GG0001000000000000000002 /* Release */,
@@ -282,7 +285,7 @@
 			defaultConfigurationName = Release;
 		};
 		FF0001000000000000000002 /* Build configuration list for PBXNativeTarget "NextNews" */ = {
-			isa = XCBuildConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				GG0001000000000000000003 /* Debug */,
 				GG0001000000000000000004 /* Release */,
