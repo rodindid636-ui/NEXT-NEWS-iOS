@@ -1,3 +1,4 @@
+
 import Foundation
 import SwiftUI
 
@@ -6,6 +7,7 @@ enum RootTab: String, CaseIterable, Identifiable, Sendable {
     case bookmarks
     case assistant
     case studio
+    case video
     case reminders
     case privacy
 
@@ -17,6 +19,7 @@ enum RootTab: String, CaseIterable, Identifiable, Sendable {
         case .bookmarks: return "🔖"
         case .assistant: return "🎙️"
         case .studio: return "📱"
+        case .video: return "🎬"
         case .reminders: return "⏰"
         case .privacy: return "🛡️"
         }
@@ -32,6 +35,8 @@ enum RootTab: String, CaseIterable, Identifiable, Sendable {
         case (.assistant, _): return "Assistant"
         case (.studio, .luganda): return "Social"
         case (.studio, _): return "Studio"
+        case (.video, .luganda): return "Vidiyo"
+        case (.video, _): return "Video Creator"
         case (.reminders, .luganda): return "Ebijjukizo"
         case (.reminders, _): return "Wellness"
         case (.privacy, .luganda): return "Obukuumi"
